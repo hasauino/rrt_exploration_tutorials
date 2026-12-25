@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!-- The Depot model is visual only: apart from the floor, nothing in it is solid. This world adds
+     solid walls just behind the visible ones, so the robot cannot leave the building. -->
+<sdf version="1.8" xmlns:xacro="http://www.ros.org/wiki/xacro" xmlns:experimental="http://sdformat.org/schemas/experimental">
+  <xacro:arg name="headless" default="true"/>
+
+  <xacro:macro name="wall" params="name x y length width">
+    <collision name="${name}">
+      <pose>${x} ${y} 1 0 0 0</pose>
+      <geometry>
+        <box>
+          <size>${length} ${width} 2</size>
+        </box>
+      </geometry>
+    </collision>
+  </xacro:macro>
+
+  <world name="depot">
+    <scene>
+      <grid>false</grid>
+    </scene>
+    <physics name="3ms" type="ode">
+      <max_step_size>0.003</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <xacro:unless value="$(arg headless)">
+      <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    </xacro:unless>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Depot</uri>
+      <!-- Hide the roof and fans so that the robot is visible from above -->
+      <experimental:params>
+        <visual element_id="Fan1::visual" action="remove"/>
+        <visual element_id="Fan2::visual" action="remove"/>
+        <visual element_id="main::ROOF_visual" action="remove"/>
+        <visual element_id="main::FANS_visual" action="remove"/>
+      </experimental:params>
+    </include>
+
+    <model name="solid_walls">
+      <static>true</static>
+      <link name="link">
+        <xacro:wall name="west" x="-15.24" y="-0.13" length="0.4" width="16"/>
+        <xacro:wall name="east" x="15.16" y="-0.13" length="0.4" width="16"/>
+        <xacro:wall name="south" x="0" y="-7.83" length="30.8" width="0.4"/>
+        <xacro:wall name="north" x="0" y="7.57" length="30.8" width="0.4"/>
+      </link>
+    </model>
+  </world>
+</sdf>
