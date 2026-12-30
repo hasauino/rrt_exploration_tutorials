@@ -336,6 +336,62 @@ Visualization Manager:
           Value: true
       Enabled: true
       Name: Controller
+    - Class: rviz_common/Group
+      Displays:
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: Robot and goal
+          Namespaces:
+            {}
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: assigner/shapes
+          Value: true
+        - Class: rviz_default_plugins/Marker
+          Enabled: true
+          Name: Frontiers
+          Namespaces:
+            {}
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: filter/shapes
+          Value: true
+        - Class: rviz_default_plugins/Marker
+          Enabled: true
+          Name: Global tree
+          Namespaces:
+            {}
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: global_rrt_detector/shapes
+          Value: true
+        - Class: rviz_default_plugins/Marker
+          Enabled: true
+          Name: Local tree
+          Namespaces:
+            {}
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            Filter size: 10
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: local_rrt_detector/shapes
+          Value: true
+      Enabled: true
+      Name: Exploration
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
