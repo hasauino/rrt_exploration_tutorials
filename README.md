@@ -120,4 +120,8 @@ ros2 run rviz2 rviz2 -d $(ros2 pkg prefix --share rrt_exploration_tutorials)/rvi
 
 ## License
 
-MIT. `params/nav2_params.yaml`, `rviz/exploration.rviz` and `urdf/turtlebot3_waffle.sdf.xacro` are based on files from [Nav2](https://github.com/ros-navigation) (Apache 2.0).
+MIT, see [LICENSE](LICENSE), except for these files. They are modified copies of files from [Nav2](https://github.com/ros-navigation) and are under Apache 2.0, see [LICENSE.Apache-2.0](LICENSE.Apache-2.0):
+
+- `params/nav2_params.yaml`
+- `rviz/exploration.rviz` and `rviz/multi_exploration.rviz`
+- `urdf/turtlebot3_waffle.sdf.xacro`

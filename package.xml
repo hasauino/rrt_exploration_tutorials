@@ -6,7 +6,8 @@
   <description>Simulated TurtleBot3s with a 2D lidar, SLAM and Nav2, ready for the rrt_exploration package.</description>
 
   <maintainer email="hassan@umari.dev">Hassan Umari</maintainer>
-  <license>MIT</license>
+  <license file="LICENSE">MIT</license>
+  <license file="LICENSE.Apache-2.0">Apache-2.0</license>
   <url type="repository">https://github.com/hasauino/rrt_exploration_tutorials</url>
   <author email="hassan@umari.dev">Hassan Umari</author>
 

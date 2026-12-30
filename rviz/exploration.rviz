@@ -1,3 +1,4 @@
+# Based on nav2_default_view.rviz from nav2_bringup (Apache 2.0), changed to show the exploration of one robot.
 Panels:
   - Class: rviz_common/Displays
     Help Height: 0

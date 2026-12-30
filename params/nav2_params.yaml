@@ -1,4 +1,4 @@
-# Copy of nav2_bringup's nav2_params.yaml (Nav2 1.5.2). Changes for exploration are marked "rrt_exploration:".
+# Copy of nav2_bringup's nav2_params.yaml (Nav2 1.5.2, Apache 2.0). Changes for exploration are marked "rrt_exploration:".
 amcl:
   ros__parameters:
     alpha1: 0.2
