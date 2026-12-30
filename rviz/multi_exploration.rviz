@@ -1,0 +1,170 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Enabled: true
+    Name: Grid
+    Cell Size: 1
+    Color: 160; 160; 164
+    Alpha: 0.3
+    Plane: XY
+    Plane Cell Count: 40
+    Reference Frame: <Fixed Frame>
+    Value: true
+  - Class: rviz_default_plugins/Map
+    Enabled: true
+    Name: Map of robot_1
+    Alpha: 1
+    Color Scheme: map
+    Draw Behind: true
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_1/map
+    Update Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_1/map_updates
+    Use Timestamp: false
+    Value: true
+  - Class: rviz_default_plugins/Map
+    Enabled: false
+    Name: Map of robot_2
+    Alpha: 1
+    Color Scheme: map
+    Draw Behind: true
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_2/map
+    Update Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_2/map_updates
+    Use Timestamp: false
+    Value: false
+  - Class: rviz_default_plugins/RobotModel
+    Enabled: true
+    Name: robot_1
+    Description Source: Topic
+    Description Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_1/robot_description
+    Visual Enabled: true
+    Collision Enabled: false
+    Value: true
+  - Class: rviz_default_plugins/MarkerArray
+    Enabled: true
+    Name: Robots and goals
+    Namespaces: {}
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /assigner/shapes
+    Value: true
+  - Class: rviz_default_plugins/Marker
+    Enabled: true
+    Name: Frontiers
+    Namespaces: {}
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /filter/shapes
+    Value: true
+  - Class: rviz_default_plugins/Marker
+    Enabled: true
+    Name: Global tree
+    Namespaces: {}
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /global_rrt_detector/shapes
+    Value: true
+  - Class: rviz_default_plugins/Marker
+    Enabled: true
+    Name: Local tree of robot_1
+    Namespaces: {}
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_1_local_rrt_detector/shapes
+    Value: true
+  - Class: rviz_default_plugins/Marker
+    Enabled: true
+    Name: Local tree of robot_2
+    Namespaces: {}
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_2_local_rrt_detector/shapes
+    Value: true
+  - Class: rviz_default_plugins/Path
+    Enabled: true
+    Name: Path of robot_1
+    Color: 255; 0; 0
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_1/plan
+    Value: true
+  - Class: rviz_default_plugins/Path
+    Enabled: true
+    Name: Path of robot_2
+    Color: 0; 0; 255
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_2/plan
+    Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 30
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Scale: 30
+      X: 0
+      Y: 0
+      Angle: 0
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Height: 900
+  Width: 1400

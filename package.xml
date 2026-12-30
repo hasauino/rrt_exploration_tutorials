@@ -3,7 +3,7 @@
 <package format="3">
   <name>rrt_exploration_tutorials</name>
   <version>2.0.0</version>
-  <description>Simulated TurtleBot3 with a 2D lidar, SLAM and Nav2, ready for the rrt_exploration package.</description>
+  <description>Simulated TurtleBot3s with a 2D lidar, SLAM and Nav2, ready for the rrt_exploration package.</description>
 
   <maintainer email="hassan@umari.dev">Hassan Umari</maintainer>
   <license>MIT</license>
@@ -21,9 +21,11 @@
   <exec_depend>nav2_rviz_plugins</exec_depend>
   <exec_depend>nav2_smac_planner</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>rviz2</exec_depend>
   <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
   <exec_depend>turtlebot3_gazebo</exec_depend>
   <exec_depend>xacro</exec_depend>
 

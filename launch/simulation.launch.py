@@ -14,6 +14,7 @@ from launch_ros.actions import Node
 # Worlds the robot cannot leave: name -> (package, file, start x, start y)
 WORLDS = {
     'house': ('rrt_exploration_tutorials', 'house.sdf.xacro', '-2.0', '-2.0'),
+    'large_house': ('rrt_exploration_tutorials', 'large_house.sdf.xacro', '0.0', '0.0'),
     'depot': ('rrt_exploration_tutorials', 'depot.sdf.xacro', '-8.0', '0.0'),
     'sandbox': ('nav2_minimal_tb3_sim', 'tb3_sandbox.sdf.xacro', '-2.0', '-0.5'),
 }

@@ -1,13 +1,11 @@
 # rrt_exploration_tutorials
 
-Simulation for the [rrt_exploration](https://github.com/hasauino/rrt_exploration) package: a TurtleBot3 with a 2D lidar in Gazebo, with SLAM ([slam_toolbox](https://github.com/SteveMacenski/slam_toolbox)) and navigation ([Nav2](https://nav2.org)) already running.
+Simulation for the [rrt_exploration](https://github.com/hasauino/rrt_exploration) package: one or more TurtleBot3s with a 2D lidar in Gazebo, with SLAM ([slam_toolbox](https://github.com/SteveMacenski/slam_toolbox)) and navigation ([Nav2](https://nav2.org)) already running.
 
 | Branch | ROS version |
 |---|---|
-| `lyrical` | ROS 2 Lyrical, Gazebo Jetty |
+| `main`, `lyrical` | ROS 2 Lyrical, Gazebo Jetty |
 | `kinetic` | ROS 1 Kinetic and Indigo, Gazebo Classic, Kobuki robot |
-
-`rrt_exploration` itself has not been ported to ROS 2 yet. The ROS 2 version of this package simulates one robot; for several robots with map merging, use the `kinetic` branch.
 
 ## Install
 
@@ -36,11 +34,19 @@ This version has only been tested on macOS (Apple Silicon) with RoboStack.
 
 ## Run
 
+### One robot
+
 ```sh
 ros2 launch rrt_exploration_tutorials simulation.launch.py
 ```
 
 Gazebo and RViz open, and the map appears once Nav2 is active. Click **Nav2 Goal** in RViz, then click and drag on the map to send the robot somewhere. Goals in unexplored space work too.
+
+To let the robot explore by itself, install [rrt_exploration](https://github.com/hasauino/rrt_exploration) and run this in another terminal:
+
+```sh
+ros2 launch rrt_exploration single_robot.launch.py use_sim_time:=true
+```
 
 | Argument | Default | Description |
 |---|---|---|
@@ -51,11 +57,32 @@ Gazebo and RViz open, and the map appears once Nav2 is active. Click **Nav2 Goal
 | `params_file` | `params/nav2_params.yaml` | Nav2 parameters |
 | `x_pose`, `y_pose`, `yaw` | set by the world | Start pose. The map origin is where the robot starts |
 
+### Several robots
+
+```sh
+ros2 launch rrt_exploration_tutorials multi_simulation.launch.py
+```
+
+Each robot has its own SLAM and Nav2 in a namespace. The robots share their scans, so they all build the same map. No map merging is needed. To explore:
+
+```sh
+ros2 launch rrt_exploration multi_robot.launch.py use_sim_time:=true
+```
+
+| Argument | Default | Description |
+|---|---|---|
+| `world` | `large_house` | `large_house` or `house` |
+| `robots` | `robot_1,robot_2` | Namespaces of the robots, up to three |
+| `headless`, `use_rviz`, `params_file` | | As above |
+
+If you change `robots`, pass the same value to `multi_robot.launch.py`. The start poses, and your own worlds, go in `WORLDS` in [multi_simulation.launch.py](launch/multi_simulation.launch.py). SLAM is told the exact start poses, because it needs them to combine the scans.
+
 ### Worlds
 
 | World | Description |
 |---|---|
 | `house` | Six connected rooms with furniture, about 15 x 10 m |
+| `large_house` | Ten furnished rooms along a corridor, 30 x 20 m, for several robots |
 | `depot` | One 30 x 15 m hall with shelves and crates. Downloads its model on the first run |
 | `sandbox` | Small arena with nine pillars, good for quick tests |
 

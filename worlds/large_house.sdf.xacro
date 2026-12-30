@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<!-- A closed house of 30 x 20 m: ten rooms on both sides of a corridor. Several rooms are also
+     connected to each other, so there is more than one way to most places. -->
+<sdf version="1.8" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="headless" default="true"/>
+
+  <!-- Box standing on the ground -->
+  <xacro:macro name="block" params="name x y sx sy sz:=1.0 color:='0.55 0.4 0.3 1'">
+    <collision name="${name}_collision">
+      <pose>${x} ${y} ${sz / 2} 0 0 0</pose>
+      <geometry>
+        <box>
+          <size>${sx} ${sy} ${sz}</size>
+        </box>
+      </geometry>
+    </collision>
+    <visual name="${name}_visual">
+      <pose>${x} ${y} ${sz / 2} 0 0 0</pose>
+      <geometry>
+        <box>
+          <size>${sx} ${sy} ${sz}</size>
+        </box>
+      </geometry>
+      <material>
+        <ambient>${color}</ambient>
+        <diffuse>${color}</diffuse>
+      </material>
+    </visual>
+  </xacro:macro>
+
+  <!-- Walls along x or y, including their ends -->
+  <xacro:macro name="wall_x" params="name y x1 x2">
+    <xacro:block name="${name}" x="${(x1 + x2) / 2}" y="${y}" sx="${x2 - x1 + 0.15}" sy="0.15"
+      sz="2.0" color="0.75 0.75 0.75 1"/>
+  </xacro:macro>
+  <xacro:macro name="wall_y" params="name x y1 y2">
+    <xacro:block name="${name}" x="${x}" y="${(y1 + y2) / 2}" sx="0.15" sy="${y2 - y1 + 0.15}"
+      sz="2.0" color="0.75 0.75 0.75 1"/>
+  </xacro:macro>
+
+  <world name="large_house">
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <physics name="3ms" type="ode">
+      <max_step_size>0.003</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <xacro:unless value="$(arg headless)">
+      <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    </xacro:unless>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="walls">
+      <static>true</static>
+      <link name="link">
+        <!-- Outside -->
+        <xacro:wall_x name="south" y="-10" x1="-15" x2="15"/>
+        <xacro:wall_x name="north" y="10" x1="-15" x2="15"/>
+        <xacro:wall_y name="west" x="-15" y1="-10" y2="10"/>
+        <xacro:wall_y name="east" x="15" y1="-10" y2="10"/>
+
+        <!-- North side of the corridor, with a door of 1.4 m to each room -->
+        <xacro:wall_x name="corridor_n1" y="1.5" x1="-15" x2="-12.2"/>
+        <xacro:wall_x name="corridor_n2" y="1.5" x1="-10.8" x2="-5.2"/>
+        <xacro:wall_x name="corridor_n3" y="1.5" x1="-3.8" x2="1.3"/>
+        <xacro:wall_x name="corridor_n4" y="1.5" x1="2.7" x2="6.3"/>
+        <xacro:wall_x name="corridor_n5" y="1.5" x1="7.7" x2="12.8"/>
+        <xacro:wall_x name="corridor_n6" y="1.5" x1="14.2" x2="15"/>
+        <!-- South side -->
+        <xacro:wall_x name="corridor_s1" y="-1.5" x1="-15" x2="-13.7"/>
+        <xacro:wall_x name="corridor_s2" y="-1.5" x1="-12.3" x2="-7.7"/>
+        <xacro:wall_x name="corridor_s3" y="-1.5" x1="-6.3" x2="-0.7"/>
+        <xacro:wall_x name="corridor_s4" y="-1.5" x1="0.7" x2="4.3"/>
+        <xacro:wall_x name="corridor_s5" y="-1.5" x1="5.7" x2="10.8"/>
+        <xacro:wall_x name="corridor_s6" y="-1.5" x1="12.2" x2="15"/>
+
+        <!-- Between the north rooms. The first, third and fourth have a door -->
+        <xacro:wall_y name="north_1a" x="-8" y1="1.5" y2="6.3"/>
+        <xacro:wall_y name="north_1b" x="-8" y1="7.7" y2="10"/>
+        <xacro:wall_y name="north_2" x="-2" y1="1.5" y2="10"/>
+        <xacro:wall_y name="north_3a" x="4" y1="1.5" y2="7.3"/>
+        <xacro:wall_y name="north_3b" x="4" y1="8.7" y2="10"/>
+        <xacro:wall_y name="north_4a" x="9.5" y1="1.5" y2="3.8"/>
+        <xacro:wall_y name="north_4b" x="9.5" y1="5.2" y2="10"/>
+        <!-- Between the south rooms. The second and fourth have a door -->
+        <xacro:wall_y name="south_1" x="-10" y1="-10" y2="-1.5"/>
+        <xacro:wall_y name="south_2a" x="-3" y1="-10" y2="-7.7"/>
+        <xacro:wall_y name="south_2b" x="-3" y1="-6.3" y2="-1.5"/>
+        <xacro:wall_y name="south_3" x="2.5" y1="-10" y2="-1.5"/>
+        <xacro:wall_y name="south_4a" x="8" y1="-10" y2="-5.7"/>
+        <xacro:wall_y name="south_4b" x="8" y1="-4.3" y2="-1.5"/>
+      </link>
+    </model>
+
+    <model name="furniture">
+      <static>true</static>
+      <link name="link">
+        <!-- Along the corridor -->
+        <xacro:block name="cabinet_1" x="-9.0" y="1.2" sx="1.2" sy="0.4"/>
+        <xacro:block name="cabinet_2" x="-1.0" y="1.2" sx="0.8" sy="0.4"/>
+        <xacro:block name="cabinet_3" x="9.0" y="-1.2" sx="1.5" sy="0.4"/>
+        <xacro:block name="cabinet_4" x="-4.5" y="-1.2" sx="0.6" sy="0.4"/>
+        <!-- North rooms -->
+        <xacro:block name="bed" x="-13.5" y="8.5" sx="2.0" sy="1.8"/>
+        <xacro:block name="desk_1" x="-10.0" y="4.0" sx="0.8" sy="1.6"/>
+        <xacro:block name="table_1" x="-5.0" y="6.5" sx="1.6" sy="1.0"/>
+        <xacro:block name="shelf_1" x="-2.4" y="4.5" sx="0.5" sy="2.0"/>
+        <xacro:block name="table_2" x="1.0" y="6.0" sx="1.2" sy="1.2"/>
+        <xacro:block name="sofa_1" x="6.8" y="9.3" sx="2.2" sy="0.9"/>
+        <xacro:block name="pillar_1" x="6.5" y="5.0" sx="0.4" sy="0.4"/>
+        <xacro:block name="table_3" x="12.5" y="6.5" sx="1.0" sy="2.0"/>
+        <!-- South rooms -->
+        <xacro:block name="shelf_2" x="-14.5" y="-6.0" sx="0.5" sy="2.5"/>
+        <xacro:block name="desk_2" x="-12.0" y="-8.8" sx="1.6" sy="0.8"/>
+        <xacro:block name="table_4" x="-6.5" y="-5.5" sx="2.0" sy="1.0"/>
+        <xacro:block name="pillar_2" x="-8.5" y="-8.0" sx="0.4" sy="0.4"/>
+        <xacro:block name="sofa_2" x="0.0" y="-9.3" sx="2.0" sy="0.9"/>
+        <xacro:block name="table_5" x="0.2" y="-5.0" sx="1.0" sy="1.0"/>
+        <xacro:block name="shelf_3" x="5.2" y="-9.5" sx="2.0" sy="0.5"/>
+        <xacro:block name="table_6" x="5.0" y="-5.5" sx="0.9" sy="1.4"/>
+        <xacro:block name="table_7" x="11.8" y="-6.0" sx="2.0" sy="1.2"/>
+        <xacro:block name="pillar_3" x="13.5" y="-3.5" sx="0.4" sy="0.4"/>
+      </link>
+    </model>
+  </world>
+</sdf>
