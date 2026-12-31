@@ -2,10 +2,11 @@
 Changelog for package rrt_exploration_tutorials
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.1.0 (2026-12-31)
+------------------
 * Update the map every second instead of every 5, so that the robots know sooner what is left to
   explore
+* Contributors: Hassan Umari
 
 2.0.0 (2026-12-30)
 ------------------
