@@ -2,6 +2,11 @@
 Changelog for package rrt_exploration_tutorials
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Update the map every second instead of every 5, so that the robots know sooner what is left to
+  explore
+
 2.0.0 (2026-12-30)
 ------------------
 * Port to ROS 2, with TurtleBot3s in the new Gazebo, slam_toolbox and Nav2

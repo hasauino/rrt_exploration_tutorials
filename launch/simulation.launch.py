@@ -1,15 +1,19 @@
 """Simulate a TurtleBot3 with a 2D lidar, SLAM and Nav2 in a closed world."""
 
 import os
+import tempfile
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
-    AppendEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction)
+    AppendEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction,
+    RegisterEventHandler)
 from launch.conditions import IfCondition
+from launch.event_handlers import OnShutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+import yaml
 
 # Worlds the robot cannot leave: name -> (package, file, start x, start y)
 WORLDS = {
@@ -18,6 +22,17 @@ WORLDS = {
     'depot': ('rrt_exploration_tutorials', 'depot.sdf.xacro', '-8.0', '0.0'),
     'sandbox': ('nav2_minimal_tb3_sim', 'tb3_sandbox.sdf.xacro', '-2.0', '-0.5'),
 }
+
+
+def write_slam_params(default_file, path):
+    """Write the default parameters of slam_toolbox to path, but with a new map every second."""
+    with open(os.path.join(get_package_share_directory('slam_toolbox'), 'config',
+                           default_file)) as file:
+        params = yaml.safe_load(file)
+    for node in params.values():
+        node['ros__parameters']['map_update_interval'] = 1.0
+    with open(path, 'w') as file:
+        yaml.safe_dump(params, file)
 
 
 def launch_simulation(context):
@@ -32,12 +47,18 @@ def launch_simulation(context):
         raise RuntimeError(
             f"Unknown world '{world}': use one of {', '.join(WORLDS)}, or a path to an SDF file")
 
+    temp_dir = tempfile.TemporaryDirectory(prefix='rrt_exploration_')
+    slam_params = os.path.join(temp_dir.name, 'slam_toolbox.yaml')
+    write_slam_params('mapper_params_online_sync.yaml', slam_params)
     launch_file = os.path.join(
         get_package_share_directory('nav2_bringup'), 'launch', 'tb3_simulation_launch.py')
-    return [IncludeLaunchDescription(
+    return [RegisterEventHandler(
+        OnShutdown(on_shutdown=lambda *_: temp_dir.cleanup())
+    ), IncludeLaunchDescription(
         PythonLaunchDescriptionSource(launch_file),
         launch_arguments={
             'slam': 'True',
+            'slam_params_file': slam_params,
             'world': world,
             'namespace': LaunchConfiguration('namespace'),
             'headless': LaunchConfiguration('headless'),

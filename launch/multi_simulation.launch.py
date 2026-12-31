@@ -44,7 +44,18 @@ def include(package, launch_file, arguments):
         PythonLaunchDescriptionSource(path), launch_arguments=arguments.items())])
 
 
-def launch_robot(name, pose, bridge_config, params_file):
+def write_slam_params(default_file, path):
+    """Write the default parameters of slam_toolbox to path, but with a new map every second."""
+    with open(os.path.join(get_package_share_directory('slam_toolbox'), 'config',
+                           default_file)) as file:
+        params = yaml.safe_load(file)
+    for node in params.values():
+        node['ros__parameters']['map_update_interval'] = 1.0
+    with open(path, 'w') as file:
+        yaml.safe_dump(params, file)
+
+
+def launch_robot(name, pose, bridge_config, slam_params, params_file):
     """Spawn a robot and start its SLAM and Nav2."""
     share_dir = get_package_share_directory('rrt_exploration_tutorials')
     turtlebot3_dir = get_package_share_directory('turtlebot3_gazebo')
@@ -83,6 +94,7 @@ def launch_robot(name, pose, bridge_config, params_file):
             'start_pose', 'global_odom', 'odom', pose, namespace=name, remappings=TF_REMAPPINGS),
         include('slam_toolbox', 'online_async_decentralized_multirobot_launch.py', {
             'namespace': name,
+            'slam_params_file': slam_params,
             'use_sim_time': 'true',
         }),
         include('nav2_bringup', 'bringup_launch.py', {
@@ -119,6 +131,9 @@ def launch_simulation(context):
     with open(bridge_config, 'w') as file:
         yaml.safe_dump(topics, file)
 
+    slam_params = os.path.join(temp_dir.name, 'slam_toolbox.yaml')
+    write_slam_params('mapper_params_online_multi_async.yaml', slam_params)
+
     make_world = ExecuteProcess(cmd=[
         'xacro', '-o', world_sdf, f'headless:={headless}',
         os.path.join(get_package_share_directory(package), 'worlds', filename)])
@@ -138,7 +153,7 @@ def launch_simulation(context):
         ),
     ]
     for name, pose in zip(robots, start_poses):
-        actions += launch_robot(name, pose, bridge_config, params_file)
+        actions += launch_robot(name, pose, bridge_config, slam_params, params_file)
 
     if LaunchConfiguration('use_rviz').perform(context).lower() == 'true':
         # RViz uses the transforms of the first robot. Its map is the shared one, so it is also
